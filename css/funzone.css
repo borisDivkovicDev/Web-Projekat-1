@@ -1,5 +1,12 @@
-.dropdown { position: relative; }
-.dropdown-toggle { cursor: pointer; display: block; }
+.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+    display: block;
+}
+
 .dropdown-menu {
     display: none;
     position: absolute;
@@ -9,9 +16,13 @@
     border: 1px solid #ccc;
     min-width: 190px;
     z-index: 100;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
-.dropdown.open .dropdown-menu { display: block; }
+
+.dropdown.open .dropdown-menu {
+    display: block;
+}
+
 .dropdown-menu a {
     display: block;
     padding: 8px 12px;
@@ -19,17 +30,61 @@
     color: #333;
     border-bottom: 1px solid #eee;
 }
-.dropdown-menu a:hover { background: #f2f2f2; }
-.dropdown-menu a:last-child { border-bottom: none; }
 
-/* Funzone mode: hide right sidebar, expand content */
-.glavno.funzone-mode .desni { display: none; }
+.dropdown-menu a:hover {
+    background: #f2f2f2;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.glavno.funzone-mode .desni {
+    display: none;
+}
+
 .glavno.funzone-mode .srednji {
     width: auto !important;
     float: none !important;
 }
+
 .funzone-frame {
     width: 100%;
+    height: 82vh;
+    border: 0;
+    display: block;
+    background: #fff;
+}
+
+/* Funzone mode: flex row, hide right sidebar, let content fill remaining width */
+.glavno.funzone-mode {
+    display: flex !important;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    width: 100% !important;
+}
+
+.glavno.funzone-mode .lijevi {
+    flex: 0 0 auto !important;
+    float: none !important;
+}
+
+.glavno.funzone-mode .desni {
+    display: none !important;
+}
+
+.glavno.funzone-mode .srednji {
+    display: block !important;
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    float: none !important;
+    margin: 0 !important;
+}
+
+.funzone-frame {
+    width: 100% !important;
     height: 82vh;
     border: 0;
     display: block;
