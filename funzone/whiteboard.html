@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="utf-8">
+    <title>Whiteboard - Student Fun Zone</title>
+    <link rel="stylesheet" href="css/whiteboard.css">
+</head>
+
+<body>
+
+    <div id="whiteboard-wrap">
+
+        <h1 class="wb-title">Whiteboard</h1>
+
+        <div class="wb-toolbar">
+            <label class="wb-control">
+                Boja
+                <input type="color" id="wb-color" value="#111111">
+            </label>
+
+            <label class="wb-control">
+                Debljina
+                <input type="range" id="wb-size" min="1" max="30" value="4">
+                <span id="wb-size-val">4</span>
+            </label>
+
+            <button type="button" class="tool-btn active" id="wb-pen">Olovka</button>
+            <button type="button" class="tool-btn" id="wb-eraser">Gumica</button>
+            <button type="button" class="tool-btn" id="wb-clear">Obriši sve</button>
+        </div>
+
+        <div id="whiteboard-sheet">
+            <canvas id="wb-canvas" width="1200" height="650"></canvas>
+        </div>
+
+    </div>
+
+    <div class="fz-actions">
+        <button class="fz-btn" id="btn-pdf">Snimi kao PDF</button>
+        <button class="fz-btn" id="btn-mailto">Pošalji mailom</button>
+    </div>
+
+    <!-- Mailto popup -->
+    <div class="fz-modal-backdrop" id="mailto-backdrop">
+        <div class="fz-modal">
+            <h3>Pošalji mailom</h3>
+            <p>Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="mailto-input" placeholder="primaoc@example.com">
+            <div class="fz-modal-buttons">
+                <button class="fz-btn" id="mailto-send">Pošalji</button>
+                <button class="fz-btn fz-btn-cancel" id="mailto-cancel">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="javascript/whiteboard.js"></script>
+</body>
+
+</html>
