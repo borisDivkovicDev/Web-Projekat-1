@@ -223,3 +223,58 @@ body {
 .fz-btn:hover {
     background: #8e1414;
 }
+
+.fz-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.fz-modal-backdrop.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fz-modal {
+    background: #fff;
+    padding: 24px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 380px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.fz-modal h3 {
+    margin-top: 0;
+    color: #345aaa;
+}
+
+.fz-modal p {
+    font-size: 14px;
+}
+
+.fz-modal input {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin: 12px 0;
+}
+
+.fz-modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.fz-btn-cancel {
+    background: #999;
+}
+
+.fz-btn-cancel:hover {
+    background: #777;
+}

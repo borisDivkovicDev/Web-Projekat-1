@@ -51,6 +51,19 @@
 
     <div class="fz-actions">
         <button class="fz-btn" id="btn-pdf">Snimi kao PDF</button>
+        <button class="fz-btn" id="btn-mailto">Pošalji mailom</button>
+    </div>
+
+    <div class="fz-modal-backdrop" id="mailto-backdrop">
+        <div class="fz-modal">
+            <h3>Pošalji mailom</h3>
+            <p>Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="mailto-input" placeholder="primaoc@example.com">
+            <div class="fz-modal-buttons">
+                <button class="fz-btn" id="mailto-send">Pošalji</button>
+                <button class="fz-btn fz-btn-cancel" id="mailto-cancel">Poništi</button>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>

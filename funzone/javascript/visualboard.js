@@ -133,4 +133,34 @@ document.addEventListener('DOMContentLoaded', function () {
             pdf.save('VisualBoard.pdf');
         });
     });
+
+    // --- Mailto popup ---
+    var backdrop = document.getElementById('mailto-backdrop');
+    var mailInput = document.getElementById('mailto-input');
+    document.getElementById('btn-mailto').addEventListener('click', function () {
+        mailInput.value = '';
+        backdrop.classList.add('open');
+        mailInput.focus();
+    });
+    document.getElementById('mailto-cancel').addEventListener('click', function () {
+        backdrop.classList.remove('open');
+    });
+    backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+    document.getElementById('mailto-send').addEventListener('click', function () {
+        var email = mailInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert('Unesite ispravnu e-mail adresu.');
+            return;
+        }
+        var subject = encodeURIComponent(document.title);
+        var body = encodeURIComponent('Pogledajte: ' + window.location.href);
+        var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
+            + '&to=' + encodeURIComponent(email)
+            + '&su=' + subject
+            + '&body=' + body;
+        window.open(gmailUrl, '_blank');
+        backdrop.classList.remove('open');
+    });
 });

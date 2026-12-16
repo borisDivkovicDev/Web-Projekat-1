@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="utf-8">
+    <title>Akvarijum - Student Fun Zone</title>
+    <link rel="stylesheet" href="css/akvarijum.css">
+</head>
+
+<body>
+
+    <div id="akvarijum-wrap">
+        <h1 class="akv-title">Akvarijum</h1>
+
+        <div class="akv-layout">
+            <aside class="akv-palette">
+                <div class="palette-section">
+                    <h3>Ribe</h3>
+                    <div class="palette-items">
+                        <button class="palette-btn" data-type="fish" data-emoji="🐟" data-name="Riba"
+                            title="Dodaj ribu">🐟</button>
+                        <button class="palette-btn" data-type="fish" data-emoji="🐠" data-name="Tropska riba"
+                            title="Dodaj tropsku ribu">🐠</button>
+                        <button class="palette-btn" data-type="fish" data-emoji="🐡" data-name="Napuhana riba"
+                            title="Dodaj napuhanu ribu">🐡</button>
+                        <button class="palette-btn" data-type="fish" data-emoji="🦈" data-name="Ajkula"
+                            title="Dodaj ajkulu">🦈</button>
+                        <button class="palette-btn" data-type="fish" data-emoji="🐙" data-name="Hobotnica"
+                            title="Dodaj hobotnicu">🐙</button>
+                        <button class="palette-btn" data-type="fish" data-emoji="🦀" data-name="Rak"
+                            title="Dodaj raka">🦀</button>
+                    </div>
+                </div>
+
+                <div class="palette-section">
+                    <h3>Biljke i dekoracije</h3>
+                    <div class="palette-items">
+                        <button class="palette-btn" data-type="decor" data-emoji="🌿" data-name="Trava"
+                            title="Dodaj travu">🌿</button>
+                        <button class="palette-btn" data-type="decor" data-emoji="🪸" data-name="Koral"
+                            title="Dodaj koral">🪸</button>
+                        <button class="palette-btn" data-type="decor" data-emoji="🪨" data-name="Kamen"
+                            title="Dodaj kamen">🪨</button>
+                        <button class="palette-btn" data-type="decor" data-emoji="🐚" data-name="Školjka"
+                            title="Dodaj školjku">🐚</button>
+                    </div>
+                </div>
+
+                <div class="palette-section">
+                    <h3>Voda</h3>
+                    <label class="water-control">
+                        Boja vode
+                        <input type="color" id="akv-water-color" value="#29b6f6">
+                    </label>
+                </div>
+
+                <button type="button" class="tool-btn danger" id="akv-clear">Obriši sve</button>
+            </aside>
+
+            <div class="akv-tank-wrap">
+                <div id="akv-tank" class="akv-tank">
+                    <div class="akv-sand"></div>
+                    <div class="akv-items" id="akv-items"></div>
+                    <div class="akv-empty-hint">Kliknite ribu ili dekoraciju s lijeve strane da dodate u akvarijum.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fz-actions">
+        <button class="fz-btn" id="btn-png">Snimi kao PNG</button>
+        <button class="fz-btn" id="btn-pdf">Snimi kao PDF</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="javascript/akvarijum.js"></script>
+</body>
+
+</html>
