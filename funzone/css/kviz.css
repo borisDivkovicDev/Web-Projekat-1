@@ -79,7 +79,6 @@ body {
     margin-right: 8px;
 }
 
-/* Result marking */
 .option.correct {
     background: #e8f5e9;
     border-color: #4caf50;
@@ -122,7 +121,6 @@ body {
     border-top: 1px solid #eee;
 }
 
-/* Buttons */
 .fz-actions {
     width: 100%;
     text-align: center;
@@ -144,7 +142,6 @@ body {
     background: #8e1414;
 }
 
-/* Mailto modal */
 .fz-modal-backdrop {
     display: none;
     position: fixed;
