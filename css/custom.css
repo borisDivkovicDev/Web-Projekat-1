@@ -1,10 +1,5 @@
-/* ============================================================
-   custom.css — IPI Akademija stil (plavi identitet + foto pozadina)
-   ============================================================ */
-
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap');
 
-/* ---------- Pozadina: foto studenata + tamnoplavi overlay ---------- */
 html {
     background:
         linear-gradient(rgba(18, 38, 78, 0.78), rgba(18, 38, 78, 0.78)),

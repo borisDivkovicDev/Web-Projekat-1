@@ -172,7 +172,6 @@ document.addEventListener('DOMContentLoaded', function () {
         backdrop.classList.remove('open');
     });
 
-    // --- Mailto popup ---
     var backdrop = document.getElementById('mailto-backdrop');
     var mailInput = document.getElementById('mailto-input');
     document.getElementById('btn-mailto').addEventListener('click', function () {

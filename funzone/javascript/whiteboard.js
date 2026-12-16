@@ -127,7 +127,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // --- Mailto popup ---
     var backdrop = document.getElementById('mailto-backdrop');
     var mailInput = document.getElementById('mailto-input');
     document.getElementById('btn-mailto').addEventListener('click', function () {
