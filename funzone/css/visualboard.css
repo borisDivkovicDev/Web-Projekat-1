@@ -1,0 +1,218 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+    background: #f5f5f5;
+    padding: 16px;
+}
+
+#visualboard-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.vb-title {
+    text-align: center;
+    font-size: 34px;
+    letter-spacing: 6px;
+    margin: 0 0 16px 0;
+    color: #111;
+}
+
+.vb-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    background: #fafafa;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+}
+
+.tool-btn {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.tool-btn:hover {
+    background: #f0f0f0;
+}
+
+.tool-btn.primary {
+    background: #b71c1c;
+    color: #fff;
+    border-color: #b71c1c;
+}
+
+.tool-btn.primary:hover {
+    background: #8e1414;
+}
+
+.vb-hint {
+    font-size: 13px;
+    color: #777;
+    margin-left: auto;
+}
+
+#vb-board {
+    position: relative;
+    width: 100%;
+    min-height: 560px;
+    background-color: #fafafa;
+    background-image: radial-gradient(#dcdcdc 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#vb-board:empty::after {
+    content: 'Kliknite "Dodaj bilješku" da započnete.';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #aaa;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.note {
+    position: absolute;
+    width: 190px;
+    min-height: 130px;
+    max-height: 320px;
+    display: flex;
+    flex-direction: column;
+    background: #fff59d;
+    border-radius: 3px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+}
+
+.note.dragging {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    opacity: 0.95;
+}
+
+.note-header {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px 0 8px;
+    background: rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.note.dragging .note-header {
+    cursor: grabbing;
+}
+
+.note-drag {
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.45);
+    letter-spacing: -2px;
+    user-select: none;
+}
+
+.note-color {
+    width: 22px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    background: none;
+    cursor: pointer;
+    margin-left: auto;
+}
+
+.note-delete {
+    width: 20px;
+    height: 20px;
+    line-height: 1;
+    border: none;
+    background: transparent;
+    color: rgba(0, 0, 0, 0.55);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 3px;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.note-delete:hover {
+    background: rgba(183, 28, 28, 0.15);
+    color: #b71c1c;
+}
+
+.note-body {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 15px;
+    line-height: 1.35;
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive, Arial, sans-serif;
+    outline: none;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    min-height: 90px;
+    cursor: text;
+}
+
+.note-body.empty::before {
+    content: attr(data-placeholder);
+    color: rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+    font-style: italic;
+}
+
+.fz-actions {
+    width: 100%;
+    text-align: center;
+    margin: 18px auto 0 auto;
+}
+
+.fz-btn {
+    background: #b71c1c;
+    color: #fff;
+    border: 0;
+    padding: 10px 22px;
+    margin: 4px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.fz-btn:hover {
+    background: #8e1414;
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="utf-8">
+    <title>Visual Board - Student Fun Zone</title>
+    <link rel="stylesheet" href="css/visualboard.css">
+</head>
+
+<body>
+
+    <div id="visualboard-wrap">
+        <h1 class="vb-title">Visual Board</h1>
+
+        <div class="vb-toolbar">
+            <button type="button" class="tool-btn primary" id="vb-add">Dodaj bilješku</button>
+            <button type="button" class="tool-btn" id="vb-clear">Obriši sve</button>
+            <span class="vb-hint">Povucite bilješku za traku na vrhu; kliknite tekst za uređivanje.</span>
+        </div>
+
+        <div id="vb-board"></div>
+    </div>
+
+    <div class="fz-actions">
+        <button class="fz-btn" id="btn-pdf">Snimi kao PDF</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="javascript/visualboard.js"></script>
+</body>
+
+</html>
