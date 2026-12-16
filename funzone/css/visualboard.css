@@ -63,9 +63,9 @@ body {
 }
 
 .tool-btn.primary {
-    background: #b71c1c;
+    background: #345aaa;
     color: #fff;
-    border-color: #b71c1c;
+    border-color: #345aaa;
 }
 
 .tool-btn.primary:hover {
@@ -172,7 +172,7 @@ body {
 
 .note-delete:hover {
     background: rgba(183, 28, 28, 0.15);
-    color: #b71c1c;
+    color: #345aaa;
 }
 
 .note-body {
@@ -203,7 +203,7 @@ body {
 }
 
 .fz-btn {
-    background: #b71c1c;
+    background: #345aaa;
     color: #fff;
     border: 0;
     padding: 10px 22px;

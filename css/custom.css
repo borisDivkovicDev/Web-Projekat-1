@@ -1,0 +1,399 @@
+/* ============================================================
+   custom.css — IPI Akademija stil (plavi identitet + foto pozadina)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap');
+
+/* ---------- Pozadina: foto studenata + tamnoplavi overlay ---------- */
+html {
+    background:
+        linear-gradient(rgba(18, 38, 78, 0.78), rgba(18, 38, 78, 0.78)),
+        url('https://ichef.bbci.co.uk/images/ic/1200x675/p03vkyy0.jpg') center center / cover no-repeat fixed !important;
+    background-color: #1b3260 !important;
+    min-height: 100%;
+}
+
+body {
+    font-family: 'Raleway', Arial, Helvetica, sans-serif !important;
+    color: #323232 !important;
+    background: transparent !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 24px 16px !important;
+    box-sizing: border-box !important;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Raleway', Arial, Helvetica, sans-serif !important;
+    color: #345aaa !important;
+    text-transform: none !important;
+    letter-spacing: 0;
+    font-weight: 700;
+}
+
+strong,
+b {
+    color: #345aaa !important;
+}
+
+a {
+    color: #3a71d8 !important;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #345aaa !important;
+    text-decoration: none;
+}
+
+.zaglavlje {
+    max-width: 1080px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    background: linear-gradient(135deg, #2b4a8b 0%, #345aaa 55%, #4978dc 100%) !important;
+    border-bottom: 4px solid #4978dc !important;
+    padding: 24px 28px 20px 28px !important;
+    border-radius: 8px 8px 0 0 !important;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25) !important;
+}
+
+.zaglavlje img {
+    display: block !important;
+    margin: 0 auto 14px auto !important;
+    background: #ffffff !important;
+    padding: 6px 12px !important;
+    border-radius: 5px !important;
+    max-height: 76px !important;
+    width: auto !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.zaglavlje p {
+    display: inline-block !important;
+    background: rgba(255, 255, 255, 0.13) !important;
+    color: #ffffff !important;
+    font-style: normal !important;
+    text-decoration: none !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    padding: 10px 24px !important;
+    margin: 0 auto !important;
+    border-radius: 22px !important;
+    border-left: 3px solid #9ec0ff !important;
+    max-width: 820px !important;
+    text-align: center !important;
+}
+
+.glavno {
+    max-width: 1080px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Lijeva navigacija */
+.glavno .lijevi {
+    flex: 0 0 230px !important;
+    width: 230px !important;
+    float: none !important;
+    box-sizing: border-box !important;
+    background: #345aaa !important;
+    padding: 10px 0 !important;
+    position: relative !important;
+    z-index: 20 !important;
+}
+
+.glavno .lijevi .navigacija {
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+.glavno .lijevi .navigacija>a,
+.glavno .lijevi .navigacija .dropdown>a {
+    display: block !important;
+    background: transparent !important;
+    color: #ffffff !important;
+    font-family: 'Raleway', Arial, sans-serif !important;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none !important;
+    padding: 12px 18px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transition: background 0.15s, color 0.15s;
+}
+
+.glavno .lijevi .navigacija>a:hover,
+.glavno .lijevi .navigacija .dropdown>a:hover {
+    background: rgba(0, 0, 0, 0.18) !important;
+    color: #ffffff !important;
+}
+
+.glavno .lijevi .navigacija>a.selected {
+    background: rgba(0, 0, 0, 0.28) !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    border-left: 4px solid #ffffff !important;
+    padding-left: 14px !important;
+}
+
+.glavno .lijevi .navigacija .dropdown-menu {
+    background: #ffffff !important;
+    border: 1px solid #d9e2f5 !important;
+    border-radius: 0 0 6px 6px !important;
+    box-shadow: 0 10px 24px rgba(20, 40, 80, 0.25) !important;
+    min-width: 200px;
+}
+
+.glavno .lijevi .navigacija .dropdown-menu a {
+    display: block !important;
+    background: #ffffff !important;
+    color: #345aaa !important;
+    font-family: 'Raleway', Arial, sans-serif !important;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none !important;
+    padding: 9px 14px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #edf2fb !important;
+    border-radius: 0 !important;
+}
+
+.glavno .lijevi .navigacija .dropdown-menu a:hover {
+    background: #eef3ff !important;
+    color: #345aaa !important;
+}
+
+.glavno .lijevi .navigacija .dropdown-menu a:last-child {
+    border-bottom: 0 !important;
+}
+
+.glavno .srednji {
+    flex: 1 1 0% !important;
+    width: auto !important;
+    min-width: 0 !important;
+    float: none !important;
+    background: #ffffff !important;
+    padding: 28px 32px !important;
+    box-sizing: border-box !important;
+}
+
+.glavno .srednji .clanak {
+    background: #ffffff !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e6e6e6 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 0 26px 0 !important;
+    padding: 0 0 22px 0 !important;
+    box-sizing: border-box !important;
+}
+
+.glavno .srednji .clanak:last-child {
+    border-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.glavno .srednji .clanak h2 {
+    color: #345aaa !important;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 12px 0 !important;
+    padding: 0;
+    border: 0 !important;
+    line-height: 1.3;
+}
+
+.glavno .srednji .clanak p {
+    color: #323232 !important;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.glavno .srednji .clanak.istaknuto {
+    background: #f4f7fd !important;
+    border: 0 !important;
+    border-left: 4px solid #345aaa !important;
+    padding: 18px 22px !important;
+    margin-bottom: 26px !important;
+}
+
+.glavno .srednji a {
+    color: #3a71d8 !important;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.glavno .srednji a:hover {
+    color: #345aaa !important;
+    text-decoration: none;
+}
+
+.glavno .desni {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    float: none !important;
+    box-sizing: border-box !important;
+    background: #f4f7fd !important;
+    border-top: 3px solid #345aaa !important;
+    padding: 18px 24px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px 0 !important;
+}
+
+.glavno .desni .kontakt {
+    display: flex !important;
+    flex: 1 1 100% !important;
+    align-items: center !important;
+    justify-content: space-around !important;
+    flex-wrap: wrap !important;
+    gap: 10px 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.glavno .desni .kontakt h3 {
+    display: none !important;
+}
+
+.glavno .desni .kontakt p {
+    flex: 1 1 0 !important;
+    min-width: 220px !important;
+    margin: 0 !important;
+    padding: 8px 18px !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    color: #323232 !important;
+    border-right: 1px solid #d5e0f5 !important;
+    background-position: 12px center !important;
+    background-repeat: no-repeat !important;
+    line-height: 1.45 !important;
+}
+
+.glavno .desni .kontakt p:last-child {
+    border-right: 0 !important;
+}
+
+.glavno .desni .kontakt a {
+    color: #3a71d8 !important;
+    text-decoration: underline;
+}
+
+.glavno .desni .kontakt a:hover {
+    color: #345aaa !important;
+    text-decoration: none;
+}
+
+.glavno .desni .rss {
+    display: inline-block !important;
+    margin: 2px auto 0 auto !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #345aaa !important;
+    text-decoration: underline !important;
+}
+
+.podnozje {
+    max-width: 1080px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(135deg, #223b6e 0%, #2b4a8b 55%, #345aaa 100%) !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    padding: 18px 16px !important;
+    text-align: center !important;
+    border-radius: 0 0 8px 8px !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+}
+
+.podnozje a {
+    color: #ffffff !important;
+    opacity: 0.9;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-block;
+    margin: 4px 9px;
+}
+
+.podnozje a:hover {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+.glavno button,
+.glavno input[type="submit"] {
+    background: linear-gradient(135deg, #3a71d8 0%, #2b4a8b 100%) !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    padding: 10px 26px !important;
+    font-family: 'Raleway', Arial, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    cursor: pointer !important;
+    box-shadow: 0 3px 8px rgba(43, 74, 139, 0.32) !important;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background: linear-gradient(135deg, #2b4a8b 0%, #1e3466 100%) !important;
+    box-shadow: 0 4px 12px rgba(30, 52, 102, 0.4) !important;
+    transform: translateY(-1px);
+}
+
+.glavno input[type="text"],
+.glavno input[type="email"],
+.glavno input[type="password"] {
+    border: 1px solid #bfd0ef !important;
+    border-radius: 5px !important;
+    padding: 8px 12px !important;
+    font-family: 'Raleway', Arial, sans-serif !important;
+    font-size: 14px !important;
+    box-sizing: border-box !important;
+}
+
+.glavno input[type="text"]:focus,
+.glavno input[type="email"]:focus,
+.glavno input[type="password"]:focus {
+    outline: none !important;
+    border-color: #345aaa !important;
+    box-shadow: 0 0 0 3px rgba(52, 90, 170, 0.15) !important;
+}

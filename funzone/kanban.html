@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="utf-8">
+    <title>Kanban - Student Fun Zone</title>
+    <link rel="stylesheet" href="css/kanban.css">
+</head>
+
+<body>
+
+    <div id="kanban-wrap">
+        <h1 class="kb-title">Kanban Board</h1>
+
+        <div class="kb-toolbar">
+            <input type="text" id="kb-input" placeholder="Naziv novog zadatka..." maxlength="120">
+            <select id="kb-column-select">
+                <option value="todo">Za uraditi</option>
+                <option value="doing">U toku</option>
+                <option value="done">Završeno</option>
+            </select>
+            <button type="button" class="tool-btn primary" id="kb-add">Dodaj zadatak</button>
+        </div>
+
+        <div id="kanban-board">
+            <div class="kb-column" data-col="todo">
+                <div class="kb-col-header">
+                    <span>Za uraditi</span>
+                    <span class="kb-count">0</span>
+                </div>
+                <div class="kb-cards"></div>
+            </div>
+
+            <div class="kb-column" data-col="doing">
+                <div class="kb-col-header">
+                    <span>U toku</span>
+                    <span class="kb-count">0</span>
+                </div>
+                <div class="kb-cards"></div>
+            </div>
+
+            <div class="kb-column" data-col="done">
+                <div class="kb-col-header">
+                    <span>Završeno</span>
+                    <span class="kb-count">0</span>
+                </div>
+                <div class="kb-cards"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fz-actions">
+        <button class="fz-btn" id="btn-pdf">Snimi kao PDF</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="javascript/kanban.js"></script>
+</body>
+
+</html>

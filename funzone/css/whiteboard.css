@@ -74,7 +74,7 @@ body {
     min-width: 22px;
     text-align: center;
     font-weight: bold;
-    color: #b71c1c;
+    color: #345aaa;
 }
 
 .tool-btn {
@@ -93,9 +93,9 @@ body {
 }
 
 .tool-btn.active {
-    background: #b71c1c;
+    background: #345aaa;
     color: #fff;
-    border-color: #b71c1c;
+    border-color: #345aaa;
 }
 
 #whiteboard-sheet {
@@ -122,7 +122,7 @@ body {
 }
 
 .fz-btn {
-    background: #b71c1c;
+    background: #345aaa;
     color: #fff;
     border: 0;
     padding: 10px 22px;

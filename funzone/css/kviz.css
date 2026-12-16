@@ -57,7 +57,7 @@ body {
 .question h3 {
     margin: 0 0 10px 0;
     font-size: 16px;
-    color: #b71c1c;
+    color: #345aaa;
 }
 
 .option {
@@ -128,7 +128,7 @@ body {
 }
 
 .fz-btn {
-    background: #b71c1c;
+    background: #345aaa;
     color: #fff;
     border: 0;
     padding: 10px 22px;
@@ -167,7 +167,7 @@ body {
 
 .fz-modal h3 {
     margin-top: 0;
-    color: #b71c1c;
+    color: #345aaa;
 }
 
 .fz-modal p {
