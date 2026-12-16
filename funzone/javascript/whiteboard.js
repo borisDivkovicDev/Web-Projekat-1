@@ -3,6 +3,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var canvas = document.getElementById('wb-canvas');
     var ctx = canvas.getContext('2d');
 
+<<<<<<< HEAD
+=======
+    // White background (needed for eraser + PDF/PNG export)
+>>>>>>> 717e0489244b063ceb104aaba5dd757e3fb439b7
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -19,6 +23,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var eraserBtn = document.getElementById('wb-eraser');
     var clearBtn = document.getElementById('wb-clear');
 
+<<<<<<< HEAD
+=======
+    // Convert pointer (client) coords → canvas internal coords
+>>>>>>> 717e0489244b063ceb104aaba5dd757e3fb439b7
     function getPos(e) {
         var rect = canvas.getBoundingClientRect();
         var scaleX = canvas.width / rect.width;
@@ -56,6 +64,10 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.stroke();
     }
 
+<<<<<<< HEAD
+=======
+    // --- Drawing events (pointer works for mouse + touch) ---
+>>>>>>> 717e0489244b063ceb104aaba5dd757e3fb439b7
     canvas.addEventListener('pointerdown', function (e) {
         e.preventDefault();
         drawing = true;
@@ -86,6 +98,10 @@ document.addEventListener('DOMContentLoaded', function () {
     canvas.addEventListener('pointerup', stopDrawing);
     canvas.addEventListener('pointercancel', stopDrawing);
 
+<<<<<<< HEAD
+=======
+    // --- Toolbar ---
+>>>>>>> 717e0489244b063ceb104aaba5dd757e3fb439b7
     sizeInput.addEventListener('input', function () {
         sizeVal.textContent = sizeInput.value;
     });
@@ -108,6 +124,10 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
     });
 
+<<<<<<< HEAD
+=======
+    // --- PDF export ---
+>>>>>>> 717e0489244b063ceb104aaba5dd757e3fb439b7
     document.getElementById('btn-pdf').addEventListener('click', function () {
         var sheet = document.getElementById('whiteboard-sheet');
         html2canvas(sheet, { scale: 2, backgroundColor: '#ffffff' }).then(function (c) {
@@ -126,4 +146,44 @@ document.addEventListener('DOMContentLoaded', function () {
             pdf.save('Whiteboard.pdf');
         });
     });
+<<<<<<< HEAD
+=======
+
+    // --- Mailto popup ---
+    var backdrop = document.getElementById('mailto-backdrop');
+    var mailInput = document.getElementById('mailto-input');
+
+    document.getElementById('btn-mailto').addEventListener('click', function () {
+        mailInput.value = '';
+        backdrop.classList.add('open');
+        mailInput.focus();
+    });
+
+    document.getElementById('mailto-cancel').addEventListener('click', function () {
+        backdrop.classList.remove('open');
+    });
+
+    backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+    });
+
+    document.getElementById('mailto-send').addEventListener('click', function () {
+        var email = mailInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            alert('Unesite ispravnu e-mail adresu.');
+            return;
+        }
+        var subject = encodeURIComponent('Whiteboard - Student Fun Zone');
+        var body = encodeURIComponent('Pogledajte Whiteboard: ' + window.location.href);
+
+        var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1'
+            + '&to=' + encodeURIComponent(email)
+            + '&su=' + subject
+            + '&body=' + body;
+
+        window.open(gmailUrl, '_blank');
+        backdrop.classList.remove('open');
+    });
+
+>>>>>>> 717e0489244b063ceb104aaba5dd757e3fb439b7
 });
