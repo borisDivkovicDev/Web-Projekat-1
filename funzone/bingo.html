@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="utf-8">
+    <title>Bingo - Student Fun Zone</title>
+    <link rel="stylesheet" href="css/bingo.css">
+</head>
+
+<body>
+
+    <div id="bingo-sheet">
+        <h1>BINGO</h1>
+        <p class="intro">Pronađi nekoga ko...</p>
+
+        <table class="bingo">
+            <tr>
+                <td>Putovao je van zemlje.</td>
+                <td>Letio je avionom.</td>
+                <td>Ima više od troje braće i sestara.</td>
+                <td>Ima pet ili više kućnih ljubimaca.</td>
+                <td>Voli jesti kisele krastavce.</td>
+            </tr>
+            <tr>
+                <td>Igra košarku.</td>
+                <td>Voli Disney-eve crtane filmove.</td>
+                <td>Voli crtati.</td>
+                <td>Voli HTML.</td>
+                <td>Zna roniti.</td>
+            </tr>
+            <tr>
+                <td>Omiljena boja je narandžasta.</td>
+                <td>Ne voli plažu.</td>
+                <td class="free">SLOBODAN PROSTOR</td>
+                <td>Dobar je u matematici.</td>
+                <td>Nema kućne ljubimce.</td>
+            </tr>
+            <tr>
+                <td>Ne voli čokoladu.</td>
+                <td>Boji se pauka.</td>
+                <td>Voli peći kolačiće.</td>
+                <td>Svira instrument.</td>
+                <td>Alergičan je na mačke ili pse.</td>
+            </tr>
+            <tr>
+                <td>Slavi rođendan u oktobru.</td>
+                <td>Voli jesti sir.</td>
+                <td>Igra online igre.</td>
+                <td>Ne voli pizzu.</td>
+                <td>Voli pjevati.</td>
+            </tr>
+        </table>
+
+        <p class="footnote">Skupi 5 potpisa zaredom - BINGO!</p>
+        <p class="footnote">Svaka osoba može staviti inicijale na vaš papir samo dva puta.</p>
+    </div>
+
+    <div class="fz-actions">
+        <button class="fz-btn" id="btn-pdf">Preuzmi kao PDF</button>
+        <button class="fz-btn" id="btn-mailto">Pošalji mailom</button>
+    </div>
+
+    <!-- Mailto popup -->
+    <div class="fz-modal-backdrop" id="mailto-backdrop">
+        <div class="fz-modal">
+            <h3>Pošalji mailom</h3>
+            <p>Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="mailto-input" placeholder="primaoc@example.com">
+            <div class="fz-modal-buttons">
+                <button class="fz-btn" id="mailto-send">Pošalji</button>
+                <button class="fz-btn fz-btn-cancel" id="mailto-cancel">Poništi</button>
+            </div>
+            <p style="font-size:13px; color:#666;">
+                PDF se ne može automatski priložiti putem linka —
+                preuzmite ga dugmetom "Preuzmi kao PDF" i priložite u Gmailu.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="javascript/bingo.js"></script>
+</body>
+
+</html>
