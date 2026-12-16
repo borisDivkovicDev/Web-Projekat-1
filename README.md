@@ -1,12 +1,8 @@
-# Web-Projekat-1
-Prvi projekat iz novog kurikuluma (2026/2027) iz predmeta "Web programiranje". 
-
 # WP_PROJEKAT_1 — IPI Akademija i Student Fun Zone
 
 Projekat iz predmeta **Web programiranje** (2026/2027): nadograđena stranica
 IPI Akademija sa sekcijom **Student Fun Zone** koja sadrži 6 interaktivnih
 stranica — Bingo, Kviz, Whiteboard, Visual Board, Kanban i Akvarijum.
-
 Tehnologije: čisti HTML, CSS i JavaScript (bez frameworka).
 
 ## Pokretanje
@@ -16,7 +12,6 @@ Tehnologije: čisti HTML, CSS i JavaScript (bez frameworka).
    (ili bilo koji lokalni HTTP server).
 3. Otvoriti u browseru `http://127.0.0.1:5500/index.html`.
 4. U lijevom meniju kliknuti **Student Fun Zone ▾** i odabrati stranicu.
-
 > Preporuka: koristiti HTTP server (Live Server) umjesto `file://`,
 > jer iframe i izvoz (PNG/PDF) rade pouzdanije preko HTTP-a.
 
@@ -73,7 +68,6 @@ js/ (bingo.js, kviz.js, whiteboard.js, visualboard.js,
 kanban.js, akvarijum.js)
 slike/ — postojeći resursi (logo, ikone)
 fontovi/ — postojeći fontovi
-
 
 ## Biblioteke i izvori resursa
 
