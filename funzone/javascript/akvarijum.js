@@ -5,11 +5,17 @@ document.addEventListener('DOMContentLoaded', function () {
     var palette = document.querySelectorAll('.palette-btn');
     var waterColor = document.getElementById('akv-water-color');
     var clearBtn = document.getElementById('akv-clear');
+    var bubblesLayer = document.getElementById('akv-bubbles');
 
     var SAND_HEIGHT = 56;
     var idCounter = 0;
 
-    // ---------- Color helpers ----------
+    var ZONE_RANGES = {
+        surface: { minPct: 0.0000, maxPct: 0.3333 },
+        middle: { minPct: 0.3333, maxPct: 0.6666 },
+        bottom: { minPct: 0.6666, maxPct: 1.0000 }
+    };
+
     function hexToRgb(hex) {
         hex = hex.replace('#', '');
         if (hex.length === 3) hex = hex.split('').map(function (c) { return c + c; }).join('');
@@ -40,13 +46,20 @@ document.addEventListener('DOMContentLoaded', function () {
     applyWater(waterColor.value);
     waterColor.addEventListener('input', function () { applyWater(waterColor.value); });
 
-    // ---------- Create an item element ----------
-    function createItem(type, emoji, name) {
+    function createItem(type, emoji, name, zone) {
         var el = document.createElement('div');
         el.className = 'akv-item ' + type;
         el.dataset.id = 'item-' + (++idCounter);
         el.dataset.type = type;
+        if (zone) el.dataset.zone = zone;
         el.title = name;
+
+        if (type === 'fish') {
+            var dur = (2.8 + Math.random() * 2.0).toFixed(2) + 's';   // 2.8–4.8s
+            var delay = (-Math.random() * 3).toFixed(2) + 's';          // negative → random start
+            el.style.setProperty('--swim-dur', dur);
+            el.style.setProperty('--swim-delay', delay);
+        }
 
         var span = document.createElement('span');
         span.className = 'akv-emoji';
@@ -67,30 +80,49 @@ document.addEventListener('DOMContentLoaded', function () {
         return el;
     }
 
-    // ---------- Spawn with sensible initial position ----------
-    function spawnItem(type, emoji, name) {
-        var el = createItem(type, emoji, name);
-        itemsLayer.appendChild(el);   // must be in DOM to measure
+    function zoneYRange(el, tankH) {
+        var waterH = tankH - SAND_HEIGHT;
+        var zone = el.dataset.zone;
 
-        var tankRect = tank.getBoundingClientRect();
-        var w = tankRect.width;
-        var h = tankRect.height;
+        if (zone && ZONE_RANGES[zone]) {
+            var range = ZONE_RANGES[zone];
+            var minY = waterH * range.minPct;
+            var maxY = waterH * range.maxPct - el.offsetHeight;
+            if (zone === 'bottom') {
+
+                maxY = tankH - el.offsetHeight - 4;
+            }
+            if (maxY < minY) maxY = minY;
+            return { minY: minY, maxY: maxY };
+        }
+
+
+        return { minY: 0, maxY: tankH - el.offsetHeight };
+    }
+
+    function spawnItem(type, emoji, name, zone) {
+        var el = createItem(type, emoji, name, zone);
+        itemsLayer.appendChild(el);
+
+        var w = tank.clientWidth;
+        var h = tank.clientHeight;
         var itemW = el.offsetWidth;
         var itemH = el.offsetHeight;
+        var waterH = h - SAND_HEIGHT;
 
         var x, y;
 
-        if (type === 'fish') {
-            var maxX = Math.max(0, w - itemW - 20);
-            var maxY = Math.max(0, h - SAND_HEIGHT - itemH - 20);
-            x = 20 + Math.random() * maxX;
-            y = 20 + Math.random() * maxY;
-        } else {
-            // Decor: bottom area, slightly planted into the sand
-            var maxX2 = Math.max(0, w - itemW - 20);
-            x = 20 + Math.random() * maxX2;
+        if (type === 'fish' && zone && ZONE_RANGES[zone]) {
+            var yr = zoneYRange(el, h);
+            x = 20 + Math.random() * Math.max(0, w - itemW - 40);
+            y = yr.minY + Math.random() * (yr.maxY - yr.minY);
+        } else if (type === 'decor') {
+            x = 20 + Math.random() * Math.max(0, w - itemW - 40);
             y = h - SAND_HEIGHT - itemH + 12;
             if (y < 0) y = 0;
+        } else {
+            x = 20 + Math.random() * Math.max(0, w - itemW - 40);
+            y = 20 + Math.random() * Math.max(0, waterH - itemH - 20);
         }
 
         el.style.left = Math.round(x) + 'px';
@@ -100,28 +132,25 @@ document.addEventListener('DOMContentLoaded', function () {
         return el;
     }
 
-    // ---------- Palette clicks ----------
     palette.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            spawnItem(btn.dataset.type, btn.dataset.emoji, btn.dataset.name);
+            spawnItem(btn.dataset.type, btn.dataset.emoji, btn.dataset.name, btn.dataset.zone || null);
         });
     });
 
-    // ---------- Clear all ----------
     clearBtn.addEventListener('click', function () {
         if (!itemsLayer.children.length) return;
         if (!confirm('Obrisati sve iz akvarijuma?')) return;
         itemsLayer.innerHTML = '';
     });
 
-    // ---------- Dragging (pointer events) ----------
     var dragEl = null;
     var dragOffsetX = 0;
     var dragOffsetY = 0;
 
     function makeDraggable(el) {
         el.addEventListener('pointerdown', function (e) {
-            if (e.target.closest('.akv-delete')) return;  // don't drag when clicking ×
+            if (e.target.closest('.akv-delete')) return;
             e.preventDefault();
 
             dragEl = el;
@@ -142,12 +171,12 @@ document.addEventListener('DOMContentLoaded', function () {
             var y = e.clientY - tankRect.top - dragOffsetY;
 
             var maxX = tankRect.width - el.offsetWidth;
-            var maxY = tankRect.height - el.offsetHeight;
+            var yr = zoneYRange(el, tankRect.height);
 
             if (x < 0) x = 0;
-            if (y < 0) y = 0;
             if (x > maxX) x = maxX;
-            if (y > maxY) y = maxY;
+            if (y < yr.minY) y = yr.minY;
+            if (y > yr.maxY) y = yr.maxY;
 
             el.style.left = x + 'px';
             el.style.top = y + 'px';
@@ -163,7 +192,6 @@ document.addEventListener('DOMContentLoaded', function () {
         el.addEventListener('pointercancel', endDrag);
     }
 
-    // ---------- PNG export ----------
     document.getElementById('btn-png').addEventListener('click', function () {
         tank.classList.add('capturing');
         html2canvas(tank, { scale: 2, backgroundColor: '#ffffff' }).then(function (canvas) {
@@ -181,13 +209,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // ---------- PDF export ----------
     document.getElementById('btn-pdf').addEventListener('click', function () {
         tank.classList.add('capturing');
         html2canvas(tank, { scale: 2, backgroundColor: '#ffffff' }).then(function (c) {
             tank.classList.remove('capturing');
             var imgData = c.toDataURL('image/png');
-            var pdf = new window.jspdf.jsPDF('l', 'mm', 'a4');   // landscape — wide tank
+            var pdf = new window.jspdf.jsPDF('l', 'mm', 'a4');
             var pageW = pdf.internal.pageSize.getWidth();
             var pageH = pdf.internal.pageSize.getHeight();
             var margin = 10;
@@ -206,4 +233,27 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    function spawnBubble() {
+        if (!bubblesLayer || bubblesLayer.children.length > 28) return;
+
+        var b = document.createElement('div');
+        b.className = 'akv-bubble';
+
+        var size = 6 + Math.random() * 8;                 // 6–14px
+        var tankW = tank.clientWidth;
+        var left = 20 + Math.random() * Math.max(0, tankW - size - 40);
+        var dur = 4.5 + Math.random() * 4.5;             // 4.5–9s
+
+        b.style.width = size + 'px';
+        b.style.height = size + 'px';
+        b.style.left = left + 'px';
+        b.style.setProperty('--dur', dur.toFixed(2) + 's');
+
+        b.addEventListener('animationend', function () { b.remove(); });
+        bubblesLayer.appendChild(b);
+    }
+
+    // A few pre-spawned so the tank is alive immediately
+    for (var i = 0; i < 6; i++) spawnBubble();
+    setInterval(spawnBubble, 650);
 });

@@ -36,7 +36,6 @@ body {
     color: #111;
 }
 
-/* Layout: palette left, tank right */
 .akv-layout {
     display: flex;
     gap: 16px;
@@ -148,7 +147,6 @@ body {
     color: #fff;
 }
 
-/* Tank */
 .akv-tank-wrap {
     flex: 1 1 auto;
     min-width: 0;
@@ -168,7 +166,6 @@ body {
     box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.15);
 }
 
-/* Sand strip */
 .akv-sand {
     position: absolute;
     left: 0;
@@ -186,7 +183,6 @@ body {
     z-index: 1;
 }
 
-/* Items layer */
 .akv-items {
     position: absolute;
     inset: 0;
@@ -209,12 +205,10 @@ body {
     line-height: 1.5;
 }
 
-/* Hide hint when at least one item exists */
 .akv-items:not(:empty)~.akv-empty-hint {
     display: none;
 }
 
-/* Item (fish or decor) */
 .akv-item {
     position: absolute;
     font-size: 44px;
@@ -246,7 +240,6 @@ body {
     display: block;
 }
 
-/* Delete button (only on hover) */
 .akv-delete {
     position: absolute;
     top: -4px;
@@ -280,7 +273,6 @@ body {
     color: #fff;
 }
 
-/* Hide overlay elements during capture so they don't appear in PNG/PDF */
 .akv-tank.capturing .akv-delete {
     display: none;
 }
@@ -289,7 +281,6 @@ body {
     display: none;
 }
 
-/* Actions */
 .fz-actions {
     width: 100%;
     text-align: center;
@@ -313,7 +304,6 @@ body {
     background: #2b4a8b;
 }
 
-/* Responsive: palette on top */
 @media (max-width: 720px) {
     .akv-layout {
         flex-direction: column;
@@ -326,5 +316,120 @@ body {
 
     .palette-items {
         grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+.akv-zones {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.akv-zone-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.3);
+}
+
+.akv-zone-label {
+    position: absolute;
+    left: 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    font-family: 'Raleway', Arial, sans-serif;
+}
+
+.akv-zone-label.surface {
+    top: calc((100% - 56px) * 0.1667 - 14px);
+}
+
+.akv-zone-label.middle {
+    top: calc((100% - 56px) * 0.5000 - 14px);
+}
+
+.akv-zone-label.bottom {
+    top: calc((100% - 56px) * 0.8333 - 14px);
+}
+
+.akv-item.fish .akv-emoji {
+    display: block;
+    transform-origin: 50% 50%;
+    animation: swim-sway var(--swim-dur, 3.4s) ease-in-out var(--swim-delay, 0s) infinite;
+}
+
+@keyframes swim-sway {
+
+    0%,
+    100% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-4px) translateY(-2px) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateX(0) translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateX(4px) translateY(2px) rotate(4deg);
+    }
+}
+
+.akv-item.dragging .akv-emoji {
+    animation-play-state: paused;
+}
+
+.akv-bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    /* above sand/zones, below items (z-index 2) */
+}
+
+.akv-bubble {
+    position: absolute;
+    bottom: 56px;
+    /* starts just above the sand strip */
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+            rgba(255, 255, 255, 0.95) 0%,
+            rgba(255, 255, 255, 0.35) 55%,
+            rgba(255, 255, 255, 0.05) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    animation: bubble-rise var(--dur, 6s) linear forwards;
+    pointer-events: none;
+}
+
+@keyframes bubble-rise {
+    0% {
+        bottom: 56px;
+        opacity: 0;
+        transform: translateX(0) scale(0.7);
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translateX(8px) scale(1);
+    }
+
+    100% {
+        bottom: calc(100% - 4px);
+        opacity: 0;
+        transform: translateX(-6px) scale(1.15);
     }
 }
