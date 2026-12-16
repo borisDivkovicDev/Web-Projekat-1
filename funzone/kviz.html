@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="utf-8">
+    <title>Kviz - Student Fun Zone</title>
+    <link rel="stylesheet" href="css/kviz.css">
+</head>
+
+<body>
+
+    <div id="kviz-sheet">
+        <h1>KVIZ</h1>
+        <p class="intro">Dobrodošli u studentski kviz! Testirajte svoje znanje o HTML-u i osnovama weba.</p>
+        <p class="hint">Odaberite tačan odgovor(e) za svako pitanje. Neki mogu imati više tačnih opcija!</p>
+
+        <form id="kviz-form">
+
+            <div class="question" data-q="q1">
+                <h3>1. Šta je skraćenica HTML?</h3>
+                <label class="option"><input type="radio" name="q1" value="a"> HyperText Markup Language</label>
+                <label class="option"><input type="radio" name="q1" value="b"> HighText Markdown Language</label>
+                <label class="option"><input type="radio" name="q1" value="c"> HyperText Makeup Language</label>
+            </div>
+
+            <div class="question" data-q="q2">
+                <h3>2. Koje se oznake koriste za izradu popisa u HTML-u?</h3>
+                <label class="option"><input type="checkbox" name="q2" value="ul"> &lt;ul&gt;</label>
+                <label class="option"><input type="checkbox" name="q2" value="ol"> &lt;ol&gt;</label>
+                <label class="option"><input type="checkbox" name="q2" value="li"> &lt;li&gt;</label>
+                <label class="option"><input type="checkbox" name="q2" value="br"> &lt;br&gt;</label>
+            </div>
+
+            <div class="question" data-q="q3">
+                <h3>3. Koja se oznaka koristi za umetanje slike?</h3>
+                <label class="option"><input type="radio" name="q3" value="image"> &lt;image&gt;</label>
+                <label class="option"><input type="radio" name="q3" value="img"> &lt;img&gt;</label>
+                <label class="option"><input type="radio" name="q3" value="src"> &lt;src&gt;</label>
+            </div>
+
+            <div class="question" data-q="q4">
+                <h3>4. Koji od sljedećih su valjani HTML atributi?</h3>
+                <label class="option"><input type="checkbox" name="q4" value="href"> href</label>
+                <label class="option"><input type="checkbox" name="q4" value="src"> src</label>
+                <label class="option"><input type="checkbox" name="q4" value="bold"> bold</label>
+                <label class="option"><input type="checkbox" name="q4" value="alt"> alt</label>
+            </div>
+
+            <div class="question" data-q="q5">
+                <h3>5. Koji je ispravan način za stvaranje linkova u HTML-u?</h3>
+                <label class="option"><input type="radio" name="q5" value="url"> &lt;a
+                    url="example.com"&gt;Click&lt;/a&gt;</label>
+                <label class="option"><input type="radio" name="q5" value="href"> &lt;a
+                    href="example.com"&gt;Click&lt;/a&gt;</label>
+                <label class="option"><input type="radio" name="q5" value="link"> &lt;link&gt;Click&lt;/link&gt;</label>
+            </div>
+
+        </form>
+
+        <div id="result" class="result"></div>
+
+        <footer class="kviz-footer">
+            <p>Created by Bokishay</p>
+        </footer>
+    </div>
+
+    <div class="fz-actions">
+        <button class="fz-btn" id="btn-check">Provjerite odgovore</button>
+        <button class="fz-btn" id="btn-pdf">Snimi kao PDF</button>
+        <button class="fz-btn" id="btn-mailto">Pošalji mailom</button>
+    </div>
+
+    <!-- Mailto popup -->
+    <div class="fz-modal-backdrop" id="mailto-backdrop">
+        <div class="fz-modal">
+            <h3>Pošalji mailom</h3>
+            <p>Unesite e-mail adresu primaoca:</p>
+            <input type="email" id="mailto-input" placeholder="primaoc@example.com">
+            <div class="fz-modal-buttons">
+                <button class="fz-btn" id="mailto-send">Pošalji</button>
+                <button class="fz-btn fz-btn-cancel" id="mailto-cancel">Poništi</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="javascript/kviz.js"></script>
+</body>
+
+</html>
